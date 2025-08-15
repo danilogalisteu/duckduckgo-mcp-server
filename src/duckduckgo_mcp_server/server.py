@@ -194,9 +194,6 @@ class WebContentFetcher:
             )
             return text
 
-        except httpx.TimeoutException:
-            await ctx.error(f"Request timed out for URL: {url}")
-            return "Error: The request timed out while trying to fetch the webpage."
         except httpx.HTTPError as e:
             await ctx.error(f"HTTP error occurred while fetching {url}: {str(e)}")
             return f"Error: Could not access the webpage ({str(e)})"
@@ -242,7 +239,7 @@ async def fetch_content(url: str, ctx: Context) -> str:
 
 
 def main():
-    mcp.run()
+    mcp.run(transport="stdio")
 
 
 if __name__ == "__main__":
